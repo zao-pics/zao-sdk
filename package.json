@@ -1,0 +1,61 @@
+{
+  "name": "@zao-pics/sdk",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript SDK for the Zao (造像) Multimodal AI API (images, video, audio, media sandbox, and webhook verification).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://zao.pics",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zao-pics/zao-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zao-pics/zao-sdk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:esm": "tsc -p tsconfig.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json && node -e \"require('node:fs').writeFileSync('dist/cjs/package.json', JSON.stringify({type:'commonjs'})+'\\n')\"",
+    "build": "npm run build:esm && npm run build:cjs",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "keywords": [
+    "zao",
+    "zao-pics",
+    "ai",
+    "image-generation",
+    "video-generation",
+    "audio-generation",
+    "tts",
+    "music",
+    "media-sandbox",
+    "sdk"
+  ]
+}
