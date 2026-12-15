@@ -166,6 +166,10 @@ export type CredentialScope = "image" | "video" | "audio";
 
 export interface AccountStatusResponse {
   object: "account";
+  user?: {
+    id: string;
+    email: string;
+  } | null;
   credits: {
     unlimited: boolean;
     available: number | null;
